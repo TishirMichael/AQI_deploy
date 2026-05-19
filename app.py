@@ -186,7 +186,13 @@ def predict_7days(df, model, scaler, le_state, le_area, le_poll,
             lag1, lag7, lag1,
             roll7, roll7, std7
         ]
-        X_sc     = scaler.transform([features])
+        print("Scaler expects:", scaler.n_features_in_)
+
+        print("Features length:", len(features))
+        
+        print("Features:", features)
+        
+        X_sc = scaler.transform([features])
         pred_aqi = float(np.clip(model.predict(X_sc)[0], 0, 500))
 
         pm25 = pm10 = no2 = o3 = so2 = co = nh3 = no = None
