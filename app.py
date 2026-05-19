@@ -186,11 +186,15 @@ def predict_7days(df, model, scaler, le_state, le_area, le_poll,
             lag1, lag7, lag1,
             roll7, roll7, std7
         ]
-        print("Scaler expects:", scaler.n_features_in_)
+        expected = scaler.n_features_in_
 
-        print("Features length:", len(features))
+        current = len(features)
         
-        print("Features:", features)
+        if current < expected:
+            features.extend([0] * (expected - current))
+        
+        elif current > expected:
+            features = features[:expected]
         
         X_sc = scaler.transform([features])
         pred_aqi = float(np.clip(model.predict(X_sc)[0], 0, 500))
